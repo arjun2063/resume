@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ram secondary</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fb;
+        }
+
+        /* Navigation */
+        header {
+            background: #063970;
+            color: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero */
+        .hero {
+            height: 90vh;
+            background:
+                linear-gradient(rgba(0, 30, 70, 0.65),
+                rgba(0, 30, 70, 0.65)),
+                url("school.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffd700;
+            color: #063970;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        /* General Sections */
+        section {
+            padding: 70px 8%;
+        }
+
+        section h2 {
+            text-align: center;
+            color: #063970;
+            font-size: 35px;
+            margin-bottom: 40px;
+        }
+
+        /* About */
+        .about {
+            background: white;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 18px;
+        }
+
+        /* Programs */
+        .program-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .program {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .program h3 {
+            color: #063970;
+            margin-bottom: 10px;
+        }
+
+        .program .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* Teachers */
+        .teachers {
+            background: #eaf2ff;
+        }
+
+        .teacher-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .teacher {
+            background: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .teacher img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .teacher h3 {
+            color: #063970;
+        }
+
+        /* Gallery */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-container img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Notices */
+        .notices {
+            background: #eaf2ff;
+        }
+
+        .notice {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #063970;
+            border-radius: 5px;
+        }
+
+        .notice h3 {
+            color: #063970;
+        }
+
+        /* Contact */
+        .contact {
+            background: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+            font-size: 17px;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        form textarea {
+            height: 130px;
+            resize: none;
+        }
+
+        form button {
+            background: #063970;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        form button:hover {
+            background: #ffd700;
+            color: #063970;
+        }
+
+        /* Footer */
+        footer {
+            background: #063970;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">
+            <marquee behavior="" direction=""> Shree ram secodary school</marquee>
+            Ram mavi <span>School</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#programs">Programs</a>
+            <a href="#teachers">Teachers</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#notices">Notices</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to Shree Ram secondary school Aslewa - 1 Gulmi</h1>
+            <background-image><img src=".jpg" alt=""></background-image>
+            <p>
+                Inspiring Students Today, Building Leaders Tomorrow
+            </p>
+
+            <a href="#about" class="btn">Learn More</a>
+        </div>
+    </section>
+
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2>About Our School</h2>
+
+        <p>
+            Ram secondary School is committed to providing quality education
+            in a safe, friendly, and inspiring environment. We focus on
+            academic excellence, creativity, discipline, leadership,
+            and the overall development of every student.
+        </p>
+    </section>
+
+
+    <!-- Programs -->
+    <section id="programs">
+        <h2>Our Programs</h2>
+
+        <div class="program-container">
+
+            <div class="program">
+                <div class="icon">📚</div>
+                <h3>Primary Education</h3>
+                <p>
+                    Building strong foundations through creative and
+                    engaging learning.
+                </p>
+            </div>
+
+            <div class="program">
+                <div class="icon">🎓</div>
+                <h3>Secondary Education</h3>
+                <p>
+                    Preparing students for higher education and future
+                    opportunities.
+                </p>
+            </div>
+
+            <div class="program">
+                <div class="icon">💻</div>
+                <h3>Computer Education</h3>
+                <p>
+                    Developing digital skills through practical
+                    computer education.
+                </p>
+            </div>
+
+            <div class="program">
+                <div class="icon">⚽</div>
+                <h3>Sports & Activities</h3>
+                <p>
+                    Encouraging teamwork, fitness, creativity, and
+                    leadership outside the classroom.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Teachers -->
+    <section class="teachers" id="teachers">
+        <h2>Our Teachers</h2>
+
+        <div class="teacher-container">
+
+            <div class="teacher">
+                <img src="teacher1.jpg" alt="Principal">
+                <h3>Mr. Mahasarma pandey</h3>
+                <p>Principal</p>
+            </div>
+
+            <div class="teacher">
+                <img src="teacher2.jpg" alt="Science Teacher">
+                <h3>Ms.Tekan puwar</h3>
+                <p>Science Teacher</p>
+            </div>
+
+            <div class="teacher">
+                <img src="teacher3.jpg" alt="Mathematics Teacher">
+                <h3>Mr. Tulsi Thapa Magar + Doman Rana</h3>
+                <p>Mathematics Teacher</p>
+            </div>
+             <div class="teacher">
+                <img src="school.jpg.jpg" alt="Computer Teacher">
+                <h3>Mr.Arjun Thapa Magar</h3>
+                <p>Computer Teacher</p>
+            </div>
+             <div class="teacher">
+                <img src="monkey.jpg" alt="Riyan don">
+                <h3>Mr.riyan don</h3>
+                <p>Mathematics Teacher</p>
+            </div>
+<div class="teacher">
+                <img src="kamal.jpg.jpg" alt=" EnglishT eacher">
+                <h3>Mr.Kamal Pariyar</h3>
+                <p>English Teacher</p>
+            </div>
+            
+
+        </div>
+    </section>
+
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <h2>School Gallery</h2>
+
+        <div class="gallery-container">
+            <img src="school1.jpg" alt="School Building">
+            <img src="school2.jpg" alt="Classroom">
+            <img src="school3.jpg" alt="Students">
+            <img src="school4.jpg" alt="School Event">
+        </div>
+    </section>
+
+
+    <!-- Notices -->
+    <section class="notices" id="notices">
+        <h2>Latest Notices</h2>
+
+        <div class="notice">
+            <h3>Admission Open</h3>
+            <p>
+                Admissions for the new academic session are now open.
+            </p>
+        </div>
+
+        <div class="notice">
+            <h3>Annual Sports Day</h3>
+            <p>
+                Our Annual Sports Day will be held next month.
+            </p>
+        </div>
+
+        <div class="notice">
+            <h3>Parent-Teacher Meeting</h3>
+            <p>
+                Parents are requested to attend the upcoming
+                parent-teacher meeting.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+
+                <p>📍 Gulmi, Nepal</p>
+                <p>📞 +977-9800000000</p>
+                <p>📧 info@rammavi.com</p>
+                <p>🕒 Sunday - Friday: 9:00 AM - 4:00 PM</p>
+            </div>
+
+            <form>
+                <input type="text" placeholder="Your Name" required>
+
+                <input type="email" placeholder="Your Email" required>
+
+                <input type="text" placeholder="Subject">
+
+                <textarea placeholder="Your Message"></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; 2026 Ram secondary School. All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
