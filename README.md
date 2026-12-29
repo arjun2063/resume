@@ -1,2 +1,2 @@
 # resume
-MY resume from complete web developer 
+MY resume from complete web developer
